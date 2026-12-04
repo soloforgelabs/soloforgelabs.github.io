@@ -1072,7 +1072,8 @@ async function sendTelegramTierUpgrade(env, details) {
   const totalUsd = (details.totalCents / 100).toFixed(2);
   const text = `🎉 <b>SoloForge Labs: Выдан / обновлён лицензионный ключ</b>
 ━━━━━━━━━━━━━━━━━━━━
-📧 <b>Donor:</b> <code>${escapeHtml(details.email)}</code>
+🆔 <b>KV Donor Key:</b> <code>donor:${escapeHtml(details.emailSha256)}</code>
+🪪 <b>License ID:</b> <code>${escapeHtml(details.licenseIdHex)}</code>
 💰 <b>Total USD:</b> $${totalUsd}
 🏷 <b>Tier:</b> ${escapeHtml(prevLabel)} → <b>${escapeHtml(nextLabel)}</b>
 📡 <b>Source:</b> ${escapeHtml(details.source)}
@@ -1252,7 +1253,8 @@ async function applyDonorContribution(env, ctx, params) {
 
   if (upgraded && env?.TELEGRAM_BOT_TOKEN && env?.TELEGRAM_CHAT_ID) {
     const notifyPromise = sendTelegramTierUpgrade(env, {
-      email: cleanEmail,
+      emailSha256,
+      licenseIdHex,
       totalCents: record.total_cents,
       previousTier: prevTierCode,
       newTier: record.highest_tier_code,
